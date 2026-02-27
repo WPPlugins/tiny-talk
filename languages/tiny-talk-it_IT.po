@@ -1,0 +1,348 @@
+# Tiny Talk WordPress Plugin - Italian translation.
+# Copyright (C) 2026 Tiny Talk
+# This file is distributed under the same license as the Tiny Talk package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Tiny Talk 1.0.0\n"
+"Report-Msgid-Bugs-To: support@tinytalk.ai\n"
+"POT-Creation-Date: 2026-02-07 12:43+0100\n"
+"PO-Revision-Date: 2026-02-07 12:43+0100\n"
+"Last-Translator: Tiny Talk <support@tinytalk.ai>\n"
+"Language-Team: Italian <support@tinytalk.ai>\n"
+"Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: includes/class-tiny-talk-admin.php:330
+msgid "+ Add Agent"
+msgstr "+ Aggiungi agente"
+
+#: includes/class-tiny-talk-admin.php:361
+msgid "+ Add Rule"
+msgstr "+ Aggiungi regola"
+
+#: includes/class-tiny-talk-admin.php:153
+msgid "-- Select --"
+msgstr "-- Seleziona --"
+
+#: includes/class-tiny-talk-admin.php:154
+msgid "-- Select Agent --"
+msgstr "-- Seleziona agente --"
+
+#: includes/class-tiny-talk-admin.php:320
+#: includes/class-tiny-talk-admin.php:351
+msgid "Actions"
+msgstr "Azioni"
+
+#: includes/class-tiny-talk-admin.php:311
+#, php-format
+msgid ""
+"Add your Tiny Talk agents. Find your Agent ID in the %1$sTiny Talk dashboard%2$s "
+"under Settings → General."
+msgstr ""
+"Aggiungi i tuoi agenti Tiny Talk. Trova il tuo ID agente nella %1$sdashboard di Tiny Talk%2$s "
+"in Impostazioni → Generale."
+
+#: includes/class-tiny-talk-admin.php:168
+msgid "Administrator"
+msgstr "Amministratore"
+
+#: includes/class-tiny-talk-admin.php:318
+msgid "Agent ID"
+msgstr "ID agente"
+
+#: includes/class-tiny-talk-admin.php:317
+msgid "Agent Name"
+msgstr "Nome agente"
+
+#: includes/class-tiny-talk-admin.php:260
+msgid "Agent names cannot contain HTML."
+msgstr "I nomi degli agenti non possono contenere HTML."
+
+#: includes/class-tiny-talk-admin.php:243
+msgid "Agents saved successfully."
+msgstr "Agenti salvati con successo."
+
+#: includes/class-tiny-talk-admin.php:142
+msgid "An error occurred. Please try again."
+msgstr "Si è verificato un errore. Riprova."
+
+#: includes/class-tiny-talk-admin.php:140
+msgid "Are you sure you want to delete this?"
+msgstr "Sei sicuro di voler eliminare questo?"
+
+#: includes/class-tiny-talk-admin.php:341
+msgid "Assignment Rules"
+msgstr "Regole di assegnazione"
+
+#: includes/class-tiny-talk-admin.php:166
+msgid "Author"
+msgstr "Autore"
+
+#: includes/class-tiny-talk-admin.php:157
+#: includes/class-tiny-talk-rules.php:232
+msgid "Category/Term is"
+msgstr "Categoria/Termine è"
+
+#: includes/class-tiny-talk-admin.php:148
+msgid "Click \"Add Agent\" to get started."
+msgstr "Clicca su \"Aggiungi agente\" per iniziare."
+
+#: includes/class-tiny-talk-admin.php:349
+msgid "Condition"
+msgstr "Condizione"
+
+#: includes/class-tiny-talk-admin.php:283
+#, php-format
+msgid ""
+"Configure your %1$sTiny Talk AI%2$s agent plugin settings. Add multiple agents "
+"and create rules to show different agents on different pages. For more "
+"configuration and settings visit your %3$sTiny Talk dashboard%4$s."
+msgstr ""
+"Configura le impostazioni del plugin agenti %1$sTiny Talk AI%2$s. Aggiungi più agenti "
+"e crea regole per mostrare agenti diversi su pagine diverse. Per ulteriori "
+"configurazioni e impostazioni visita la tua %3$sdashboard di Tiny Talk%4$s."
+
+#: includes/class-tiny-talk-admin.php:165
+msgid "Contributor"
+msgstr "Collaboratore"
+
+#: includes/class-tiny-talk-admin.php:342
+msgid ""
+"Create rules to show different agents on different pages. Rules are "
+"evaluated from top to bottom - the first matching rule wins."
+msgstr ""
+"Crea regole per mostrare agenti diversi su pagine diverse. Le regole vengono "
+"valutate dall'alto verso il basso - la prima regola corrispondente vince."
+
+#: includes/class-tiny-talk-admin.php:164
+msgid "Customer"
+msgstr "Cliente"
+
+#: includes/class-tiny-talk-admin.php:319
+msgid "Default"
+msgstr "Predefinito"
+
+#: includes/class-tiny-talk-meta-box.php:82
+msgid "Disable on this page"
+msgstr "Disattiva su questa pagina"
+
+#: includes/class-tiny-talk-admin.php:155
+msgid "Drag to reorder"
+msgstr "Trascina per riordinare"
+
+#: includes/class-tiny-talk-admin.php:167
+msgid "Editor"
+msgstr "Editore"
+
+#: includes/class-tiny-talk-admin.php:380
+msgid "Embed as plain iframe with custom dimensions"
+msgstr "Incorpora come iframe semplice con dimensioni personalizzate"
+
+#: includes/class-tiny-talk-admin.php:379
+msgid "Embed as styled iframe with custom dimensions"
+msgstr "Incorpora come iframe stilizzato con dimensioni personalizzate"
+
+#: includes/class-tiny-talk-admin.php:375
+msgid "Embed the messenger interface using shortcodes:"
+msgstr "Incorpora l'interfaccia del messenger usando gli shortcode:"
+
+#: includes/class-tiny-talk-admin.php:293
+msgid "Enable Agent"
+msgstr "Attiva agente"
+
+#: includes/class-tiny-talk-admin.php:288
+msgid "General Settings"
+msgstr "Impostazioni generali"
+
+#: includes/class-tiny-talk-admin.php:162
+msgid "Guest (Not logged in)"
+msgstr "Ospite (Non connesso)"
+
+#: includes/class-tiny-talk-meta-box.php:104
+#, php-format
+msgid "No agents configured. <a href=\"%s\">Add agents in settings</a>."
+msgstr "Nessun agente configurato. <a href=\"%s\">Aggiungi agenti nelle impostazioni</a>."
+
+#: includes/class-tiny-talk-admin.php:149
+msgid "No rules defined. The default agent will be used on all pages."
+msgstr "Nessuna regola definita. L'agente predefinito verrà utilizzato su tutte le pagine."
+
+#: includes/class-tiny-talk-meta-box.php:97
+msgid ""
+"Override the agent for this specific page. Select \"Use Default / Rules\" to "
+"let the assignment rules decide."
+msgstr ""
+"Sovrascrivi l'agente per questa pagina specifica. Seleziona \"Usa predefinito / Regole\" per "
+"lasciare che le regole di assegnazione decidano."
+
+#: includes/class-tiny-talk-admin.php:161
+#: includes/class-tiny-talk-rules.php:253
+msgid "Page ID is"
+msgstr "ID pagina è"
+
+#: includes/class-tiny-talk-admin.php:382
+msgid "Page Override"
+msgstr "Sostituzione per pagina"
+
+#: includes/class-tiny-talk-admin.php:159
+#: includes/class-tiny-talk-rules.php:243
+msgid "Page Template is"
+msgstr "Modello di pagina è"
+
+#: includes/class-tiny-talk-admin.php:234
+#: includes/class-tiny-talk-admin.php:253
+msgid "Permission denied."
+msgstr "Permesso negato."
+
+#: includes/class-tiny-talk-admin.php:146
+msgid "Please add at least one agent before creating rules."
+msgstr "Aggiungi almeno un agente prima di creare regole."
+
+#: includes/class-tiny-talk-admin.php:145
+msgid "Please fill in both Agent Name and Agent ID for all rows."
+msgstr "Compila sia il nome che l'ID dell'agente per tutte le righe."
+
+#: includes/class-tiny-talk-admin.php:156
+#: includes/class-tiny-talk-rules.php:227
+msgid "Post Type is"
+msgstr "Tipo di contenuto è"
+
+#: includes/class-tiny-talk-admin.php:260
+msgid "Rules saved successfully."
+msgstr "Regole salvate con successo."
+
+#: includes/class-tiny-talk-admin.php:151
+#: includes/class-tiny-talk-admin.php:333
+msgid "Save Agents"
+msgstr "Salva agenti"
+
+#: includes/class-tiny-talk-admin.php:303
+msgid "Save General Settings"
+msgstr "Salva impostazioni generali"
+
+#: includes/class-tiny-talk-admin.php:152
+#: includes/class-tiny-talk-admin.php:364
+msgid "Save Rules"
+msgstr "Salva regole"
+
+#: includes/class-tiny-talk-admin.php:150
+msgid "Saving..."
+msgstr "Salvataggio..."
+
+#: includes/class-tiny-talk-meta-box.php:59
+msgid "Select Agent:"
+msgstr "Seleziona agente:"
+
+#: includes/class-tiny-talk-admin.php:141
+msgid "Settings saved successfully."
+msgstr "Impostazioni salvate con successo."
+
+#: includes/class-tiny-talk-admin.php:274
+msgid "Settings saved."
+msgstr "Impostazioni salvate."
+
+#: includes/class-tiny-talk-admin.php:374
+msgid "Shortcodes"
+msgstr "Shortcode"
+
+#: includes/class-tiny-talk-admin.php:350
+msgid "Show Agent"
+msgstr "Mostra agente"
+
+#: includes/class-tiny-talk-admin.php:297
+msgid "Show agent messenger on your site"
+msgstr "Mostra il messenger dell'agente sul tuo sito"
+
+#: includes/class-tiny-talk-admin.php:163
+msgid "Subscriber"
+msgstr "Abbonato"
+
+#: includes/class-tiny-talk-admin.php:147
+msgid ""
+"This agent is used in assignment rules. Please remove or update those rules "
+"first."
+msgstr ""
+"Questo agente è utilizzato nelle regole di assegnazione. Rimuovi o aggiorna queste regole "
+"prima."
+
+#: includes/class-tiny-talk-admin.php:29
+msgid "Tiny Talk"
+msgstr "Tiny Talk"
+
+#: includes/class-tiny-talk-meta-box.php:31
+msgid "Tiny Talk Agent"
+msgstr "Agente Tiny Talk"
+
+#: includes/class-tiny-talk-admin.php:28
+msgid "Tiny Talk Settings"
+msgstr "Impostazioni Tiny Talk"
+
+#: includes/class-tiny-talk-shortcode.php:44
+msgid ""
+"Tiny Talk: No agent configured. Please add an agent in Settings → Tiny Talk."
+msgstr ""
+"Tiny Talk: Nessun agente configurato. Aggiungi un agente in Impostazioni → Tiny Talk."
+
+#: includes/class-tiny-talk-admin.php:158
+#: includes/class-tiny-talk-rules.php:237
+msgid "URL matches"
+msgstr "URL corrisponde a"
+
+#: includes/class-tiny-talk-admin.php:372
+msgid "Usage"
+msgstr "Utilizzo"
+
+#: includes/class-tiny-talk-meta-box.php:74
+#, php-format
+msgid "Use Default (%s)"
+msgstr "Usa predefinito (%s)"
+
+#: includes/class-tiny-talk-meta-box.php:76
+msgid "Use Default / Rules"
+msgstr "Usa predefinito / Regole"
+
+#: includes/class-tiny-talk-admin.php:160
+#: includes/class-tiny-talk-rules.php:248
+msgid "User Role is"
+msgstr "Ruolo utente è"
+
+#: includes/class-tiny-talk-admin.php:376
+msgid "Uses default or rule-matched agent"
+msgstr "Usa l'agente predefinito o quello corrispondente alle regole"
+
+#: includes/class-tiny-talk-admin.php:378
+msgid "Uses specific agent by ID"
+msgstr "Usa un agente specifico per ID"
+
+#: includes/class-tiny-talk-admin.php:377
+msgid "Uses specific agent by name"
+msgstr "Usa un agente specifico per nome"
+
+#: includes/class-tiny-talk-admin.php:383
+msgid ""
+"You can override the agent for specific pages using the \"Tiny Talk\" meta "
+"box when editing a page or post."
+msgstr ""
+"Puoi sovrascrivere l'agente per pagine specifiche usando il meta box \"Tiny Talk\" "
+"durante la modifica di una pagina o un articolo."
+
+#: includes/class-tiny-talk-admin.php:310
+#: includes/class-tiny-talk-meta-box.php:86
+msgid "Your Agents"
+msgstr "I tuoi agenti"
+
+#: includes/class-tiny-talk-admin.php:143
+msgid "e.g., Sales Agent"
+msgstr "es., Agente vendite"
+
+#: includes/class-tiny-talk-admin.php:144
+msgid "e.g., 550e8400-e29b-41d4-a716-446655440000"
+msgstr "es., 550e8400-e29b-41d4-a716-446655440000"
+
+#: includes/class-tiny-talk-admin.php:146
+msgid "Agent ID must be a valid UUID (e.g., 550e8400-e29b-41d4-a716-446655440000)."
+msgstr "L'ID dell'agente deve essere un UUID valido (es., 550e8400-e29b-41d4-a716-446655440000)."
