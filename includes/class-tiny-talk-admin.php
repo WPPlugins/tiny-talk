@@ -142,9 +142,16 @@ class TinyTalk_Admin {
 				if ( ! in_array( $condition_type, $valid_condition_types, true ) ) {
 					continue;
 				}
+
+				$condition_value = $rule['condition_value'] ?? '';
+				if ( 'url_pattern' === $condition_type && is_string( $condition_value ) ) {
+					// Decode pasted URLs first, because sanitize_text_field() removes encoded characters.
+					$condition_value = rawurldecode( $condition_value );
+				}
+
 				$sanitized[] = array(
 					'condition_type'  => $condition_type,
-					'condition_value' => sanitize_text_field( $rule['condition_value'] ?? '' ),
+					'condition_value' => sanitize_text_field( $condition_value ),
 					'agent_id'        => sanitize_text_field( $rule['agent_id'] ),
 				);
 			}
@@ -309,16 +316,93 @@ class TinyTalk_Admin {
 		}
 
 		$sanitized_agents = $this->sanitize_agents( $agents );
+		$id_changes       = $this->get_agent_id_changes( $agents, $sanitized_agents );
 		update_option( 'tiny_talk_agents', $sanitized_agents );
 		update_option( 'tiny_talk_default_agent', $default_agent );
+		$this->move_agent_assignments( $id_changes );
 
 		wp_send_json_success(
 			array(
 				'message'      => __( 'Agents saved successfully.', 'tiny-talk' ),
 				'agents'       => $sanitized_agents,
 				'defaultAgent' => $default_agent,
+				'idChanges'    => (object) $id_changes,
 			)
 		);
+	}
+
+	/**
+	 * Find the saved agents that got a different ID.
+	 *
+	 * @param mixed $agents           Submitted agents, with the ID each one was last saved with as saved_id.
+	 * @param array $sanitized_agents The agents that are going to be stored.
+	 * @return array New agent IDs, keyed by the old ones.
+	 */
+	private function get_agent_id_changes( $agents, $sanitized_agents ) {
+		if ( ! is_array( $agents ) ) {
+			return array();
+		}
+
+		$old_ids = wp_list_pluck( get_option( 'tiny_talk_agents', array() ), 'id' );
+		$new_ids = wp_list_pluck( $sanitized_agents, 'id' );
+		$changes = array();
+		$kept    = array();
+
+		foreach ( $agents as $agent ) {
+			$old_id = sanitize_text_field( $agent['saved_id'] ?? '' );
+			$new_id = sanitize_text_field( $agent['id'] ?? '' );
+
+			if ( ! in_array( $old_id, $old_ids, true ) || ! in_array( $new_id, $new_ids, true ) ) {
+				continue;
+			}
+
+			if ( $old_id === $new_id ) {
+				$kept[ $old_id ] = true;
+			} else {
+				$changes[ $old_id ] = $new_id;
+			}
+		}
+
+		// If two agents shared an ID and one still has it, there is nothing to move.
+		return array_diff_key( $changes, $kept );
+	}
+
+	/**
+	 * Point the rules and page overrides of agents to their new IDs.
+	 *
+	 * @param array $id_changes New agent IDs, keyed by the old ones.
+	 */
+	private function move_agent_assignments( $id_changes ) {
+		if ( empty( $id_changes ) ) {
+			return;
+		}
+
+		$rules = get_option( 'tiny_talk_rules', array() );
+		foreach ( $rules as $index => $rule ) {
+			$rules[ $index ]['agent_id'] = $id_changes[ $rule['agent_id'] ] ?? $rule['agent_id'];
+		}
+		update_option( 'tiny_talk_rules', $rules );
+
+		$post_ids = get_posts(
+			array(
+				'post_type'      => array_values( get_post_types() ),
+				'post_status'    => array_values( get_post_stati() ),
+				'posts_per_page' => -1,
+				'fields'         => 'ids',
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Only runs when an admin changes an agent ID.
+				'meta_query'     => array(
+					array(
+						'key'     => '_tiny_talk_agent_id',
+						'value'   => array_keys( $id_changes ),
+						'compare' => 'IN',
+					),
+				),
+			)
+		);
+		foreach ( $post_ids as $post_id ) {
+			$agent_id = get_post_meta( $post_id, '_tiny_talk_agent_id', true );
+			update_post_meta( $post_id, '_tiny_talk_agent_id', $id_changes[ $agent_id ] ?? $agent_id );
+		}
 	}
 
 	/**

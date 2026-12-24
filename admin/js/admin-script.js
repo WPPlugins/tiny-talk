@@ -10,8 +10,10 @@
     // Shorthand for i18n strings
     const i18n = tinyTalkAdmin.i18n;
 
-    // State
-    let agents = tinyTalkAdmin.agents || [];
+    // State. "agents" follows the rows, including unsaved edits. "savedAgents" is what the
+    // server has, which is what rules refer to.
+    let savedAgents = tinyTalkAdmin.agents || [];
+    let agents = toAgentRows(savedAgents);
     let rules = tinyTalkAdmin.rules || [];
     let defaultAgent = tinyTalkAdmin.defaultAgent || '';
 
@@ -51,6 +53,13 @@
     }
 
     /**
+     * Turn saved agents into rows that remember the ID they were saved with
+     */
+    function toAgentRows(saved) {
+        return saved.map(agent => ({ name: agent.name, id: agent.id, saved_id: agent.id }));
+    }
+
+    /**
      * Copy the agent rows into local state, so unsaved edits survive a re-render
      */
     function syncAgentsFromRows() {
@@ -59,7 +68,8 @@
             const $row = $(this);
             const agent = {
                 name: $row.find('.agent-name').val().trim(),
-                id: $row.find('.agent-id').val().trim()
+                id: $row.find('.agent-id').val().trim(),
+                saved_id: $row.attr('data-saved-id')
             };
             agents.push(agent);
 
@@ -104,7 +114,7 @@
         agents.forEach(function(agent) {
             const isDefault = agent.id !== '' && agent.id === defaultAgent;
             const row = `
-                <tr>
+                <tr data-saved-id="${escapeHtml(agent.saved_id)}">
                     <td class="column-name">
                         <input type="text" class="agent-name" value="${escapeHtml(agent.name)}"
                                placeholder="${escapeHtml(i18n.agentNamePlaceholder)}" />
@@ -288,7 +298,7 @@
         let html = '<select class="rule-agent-select">';
         html += `<option value="">${escapeHtml(i18n.selectAgent)}</option>`;
 
-        agents.forEach(function(agent) {
+        savedAgents.forEach(function(agent) {
             const selected = agent.id === selectedAgentId ? 'selected' : '';
             html += `<option value="${escapeHtml(agent.id)}" ${selected}>${escapeHtml(agent.name)}</option>`;
         });
@@ -304,7 +314,8 @@
         syncAgentsFromRows();
         agents.push({
             id: '',
-            name: ''
+            name: '',
+            saved_id: ''
         });
         renderAgents();
 
@@ -325,9 +336,10 @@
 
         const index = $(e.target).closest('tr').index();
 
-        // Check if this agent is used in rules
+        // Check if this agent is used in rules, which refer to the saved ID
         const agentId = agents[index].id;
-        const usedInRules = agentId !== '' && rules.some(r => r.agent_id === agentId);
+        const savedId = agents[index].saved_id;
+        const usedInRules = savedId !== '' && rules.some(r => r.agent_id === savedId);
 
         if (usedInRules) {
             alert(i18n.agentUsedInRules);
@@ -355,16 +367,15 @@
      * Save agents via AJAX
      */
     function saveAgents() {
-        // Validate and collect data from form
-        let hasErrors = false;
-        agents = [];
+        syncAgentsFromRows();
 
-        $('#tiny-talk-agents-list tr:not(.tiny-talk-empty-row)').each(function() {
+        // Validate the rows
+        let hasErrors = false;
+        $('#tiny-talk-agents-list tr:not(.tiny-talk-empty-row)').each(function(index) {
             const $row = $(this);
             const $name = $row.find('.agent-name');
             const $id = $row.find('.agent-id');
-            const name = $name.val().trim();
-            const id = $id.val().trim();
+            const { name, id } = agents[index];
 
             const isValidUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
 
@@ -373,8 +384,6 @@
 
             if (!name || !id || !isValidUuid) {
                 hasErrors = true;
-            } else {
-                agents.push({ name: name, id: id });
             }
         });
 
@@ -383,14 +392,9 @@
             return;
         }
 
-        // Get selected default from the row's actual agent ID input (not the stale radio value)
-        var $checkedRadio = $('input[name="default_agent"]:checked');
-        if ($checkedRadio.length) {
-            defaultAgent = $checkedRadio.closest('tr').find('.agent-id').val().trim();
-        } else if (agents.length > 0) {
-            defaultAgent = agents[0].id;
-        } else {
-            defaultAgent = '';
+        // Without a selected default, use the first agent
+        if (!$('input[name="default_agent"]:checked').length) {
+            defaultAgent = agents.length > 0 ? agents[0].id : '';
         }
 
         // AJAX save
@@ -409,11 +413,17 @@
             success: function(response) {
                 if (response.success) {
                     // Resync local state with what the server actually saved
-                    agents = response.data.agents || [];
+                    savedAgents = response.data.agents || [];
+                    agents = toAgentRows(savedAgents);
                     defaultAgent = response.data.defaultAgent || '';
                     renderAgents();
-                    // Agent names may have changed, refresh the rules without losing unsaved edits
+
+                    // Agent names and IDs may have changed, refresh the rules without losing unsaved edits
+                    const idChanges = response.data.idChanges || {};
                     syncRulesFromRows();
+                    rules.forEach(function(rule) {
+                        rule.agent_id = idChanges[rule.agent_id] || rule.agent_id;
+                    });
                     renderRules();
                     showNotice(i18n.saved, 'success');
                 } else {

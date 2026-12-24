@@ -160,6 +160,13 @@ class TinyTalk_Rules {
 		// Remove query string.
 		$current_path = strtok( $current_path, '?' );
 
+		// Browsers send accented and non-Latin characters encoded, patterns have them as they are.
+		// Old URLs in another charset stay encoded, because the regex only works with valid UTF-8.
+		$decoded_path = rawurldecode( $current_path );
+		if ( '' !== wp_check_invalid_utf8( $decoded_path ) ) {
+			$current_path = $decoded_path;
+		}
+
 		// Normalize trailing slashes so /sample-page matches /sample-page/.
 		$current_path = rtrim( $current_path, '/' ) . '/';
 		$pattern      = rtrim( $pattern, '/' ) . '/';
@@ -188,7 +195,7 @@ class TinyTalk_Rules {
 		// Convert * to match anything except /.
 		$pattern = str_replace( '\\*', '[^\/]*', $pattern );
 
-		return '/^' . $pattern . '$/i';
+		return '/^' . $pattern . '$/iu';
 	}
 
 	/**

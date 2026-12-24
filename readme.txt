@@ -4,7 +4,7 @@ Tags: chatbot, ai, agents, live chat, customer support
 Requires at least: 5.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,10 @@ When a visitor interacts with the chat widget, their messages and the current pa
 
 == Changelog ==
 
+= 1.0.4 =
+* Fixed rules and page overrides losing their agent when its Agent ID is changed
+* Fixed URL rules with accented or non-Latin characters, which never matched
+
 = 1.0.3 =
 * Tested with WordPress 7.2
 * Updated the messenger to the latest version
@@ -152,6 +156,9 @@ When a visitor interacts with the chat widget, their messages and the current pa
 * WooCommerce compatibility
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Rules and page overrides now stay with their agent when you change its Agent ID. URL rules now work with accented and non-Latin characters.
 
 = 1.0.3 =
 Fixes URL rules like /shop/* and wrong agents on blog and archive pages. If you use a Product rule, it now also applies to your main shop page.

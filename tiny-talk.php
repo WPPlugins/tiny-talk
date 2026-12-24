@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tiny Talk
  * Description: Add Tiny Talk AI agents to your WordPress site. Supports multiple agents with rule-based assignment.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: Tiny Talk
  * Author URI: https://tinytalk.ai
  * License: GPL v2 or later
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TINY_TALK_VERSION', '1.0.3' );
+define( 'TINY_TALK_VERSION', '1.0.4' );
 define( 'TINY_TALK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TINY_TALK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'TINY_TALK_SDK_URL', 'https://cdn.tinytalk.ai/@tinytalk/browser/0.0.19/tiny-talk-sdk.min.umd.js' );
