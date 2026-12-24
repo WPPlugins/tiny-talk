@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Tiny Talk
  * Description: Add Tiny Talk AI agents to your WordPress site. Supports multiple agents with rule-based assignment.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: Tiny Talk
  * Author URI: https://tinytalk.ai
  * License: GPL v2 or later
@@ -19,10 +19,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TINY_TALK_VERSION', '1.0.2' );
+define( 'TINY_TALK_VERSION', '1.0.3' );
 define( 'TINY_TALK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TINY_TALK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'TINY_TALK_SDK_URL', 'https://cdn.tinytalk.ai/@tinytalk/browser/0.0.16/tiny-talk-sdk.min.umd.js' );
+define( 'TINY_TALK_SDK_URL', 'https://cdn.tinytalk.ai/@tinytalk/browser/0.0.19/tiny-talk-sdk.min.umd.js' );
 define( 'TINY_TALK_DASHBOARD_URL', 'https://dashboard.tinytalk.ai' );
 define( 'TINY_TALK_WEBSITE_URL', 'https://tinytalk.ai' );
 
@@ -232,12 +232,38 @@ class TinyTalk {
 	}
 
 	/**
+	 * Get the ID of the post or page that the current request is for.
+	 *
+	 * On listings (blog home, archives, search) the global post is just the last
+	 * item in the list, so its settings must not decide the agent for the listing.
+	 *
+	 * @return int Post ID, or 0 if the request is not for a single post or page.
+	 */
+	public function get_current_post_id() {
+		// The WooCommerce shop is a product archive that has its own page.
+		if ( function_exists( 'is_shop' ) && is_shop() ) {
+			return max( 0, (int) wc_get_page_id( 'shop' ) );
+		}
+
+		// Single posts and pages, and the page assigned as the posts page.
+		if ( is_singular() || ( is_home() && ! is_front_page() ) ) {
+			return (int) get_queried_object_id();
+		}
+
+		if ( is_home() || is_archive() || is_search() || is_404() ) {
+			return 0;
+		}
+
+		return (int) get_the_ID();
+	}
+
+	/**
 	 * Get the agent ID for the current page.
 	 * Priority: Page override > Rules > Default.
 	 */
 	public function get_current_agent_id() {
 		// Check for page-level override.
-		$post_id = get_the_ID();
+		$post_id = $this->get_current_post_id();
 		if ( $post_id ) {
 			$page_agent = get_post_meta( $post_id, '_tiny_talk_agent_id', true );
 

@@ -283,9 +283,9 @@ msgstr "Configuración de Tiny Talk"
 
 #: includes/class-tiny-talk-shortcode.php:44
 msgid ""
-"Tiny Talk: No agent configured. Please add an agent in Settings → Tiny Talk."
+"Tiny Talk: No agent configured. Please add an agent in the Tiny Talk menu."
 msgstr ""
-"Tiny Talk: No hay agente configurado. Por favor, agrega un agente en Configuración → Tiny Talk."
+"Tiny Talk: No hay agente configurado. Por favor, agrega un agente en el menú Tiny Talk."
 
 #: includes/class-tiny-talk-admin.php:158
 #: includes/class-tiny-talk-rules.php:237

@@ -50,7 +50,7 @@ class TinyTalk_Shortcode {
 		if ( empty( $agent_id ) ) {
 			if ( current_user_can( 'manage_options' ) ) {
 				return '<p style="color: #d63638; padding: 10px; background: #fff; border: 1px solid #d63638;">'
-					. esc_html__( 'Tiny Talk: No agent configured. Please add an agent in Settings → Tiny Talk.', 'tiny-talk' )
+					. esc_html__( 'Tiny Talk: No agent configured. Please add an agent in the Tiny Talk menu.', 'tiny-talk' )
 					. '</p>';
 			}
 			return '<!-- Tiny Talk: No agent configured -->';

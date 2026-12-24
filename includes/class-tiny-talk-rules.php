@@ -94,10 +94,27 @@ class TinyTalk_Rules {
 
 		// Handle WooCommerce product.
 		if ( 'product' === $post_type && function_exists( 'is_product' ) ) {
-			return is_product() || is_product_category() || is_product_tag();
+			return is_shop() || is_product() || is_product_category() || is_product_tag();
 		}
 
-		return get_post_type() === $post_type;
+		// The blog home, date and author archives list posts.
+		if ( is_home() || is_date() || is_author() ) {
+			return 'post' === $post_type;
+		}
+
+		if ( is_post_type_archive() ) {
+			return is_post_type_archive( $post_type );
+		}
+
+		if ( is_category() || is_tag() || is_tax() ) {
+			$term     = get_queried_object();
+			$taxonomy = $term instanceof WP_Term ? get_taxonomy( $term->taxonomy ) : false;
+			return $taxonomy && in_array( $post_type, (array) $taxonomy->object_type, true );
+		}
+
+		$post_id = tiny_talk()->get_current_post_id();
+
+		return $post_id && get_post_type( $post_id ) === $post_type;
 	}
 
 	/**
@@ -113,7 +130,13 @@ class TinyTalk_Rules {
 
 		list($taxonomy, $term_slug) = explode( ':', $taxonomy_term, 2 );
 
-		$post_id = get_the_ID();
+		// On a term archive, compare with the term being viewed.
+		if ( is_category() || is_tag() || is_tax() ) {
+			$term = get_queried_object();
+			return $term instanceof WP_Term && $term->taxonomy === $taxonomy && $term->slug === $term_slug;
+		}
+
+		$post_id = tiny_talk()->get_current_post_id();
 		if ( ! $post_id ) {
 			return false;
 		}
@@ -163,7 +186,7 @@ class TinyTalk_Rules {
 		$pattern = str_replace( '\\*\\*', '.*', $pattern );
 
 		// Convert * to match anything except /.
-		$pattern = str_replace( '\\*', '[^/]*', $pattern );
+		$pattern = str_replace( '\\*', '[^\/]*', $pattern );
 
 		return '/^' . $pattern . '$/i';
 	}
@@ -215,9 +238,9 @@ class TinyTalk_Rules {
 		$ids = array_map( 'trim', explode( ',', $page_ids ) );
 		$ids = array_map( 'absint', $ids );
 
-		$current_id = get_the_ID();
+		$current_id = tiny_talk()->get_current_post_id();
 
-		return in_array( $current_id, $ids, true );
+		return $current_id && in_array( $current_id, $ids, true );
 	}
 
 	/**

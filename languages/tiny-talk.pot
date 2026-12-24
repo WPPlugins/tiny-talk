@@ -273,7 +273,7 @@ msgstr ""
 
 #: includes/class-tiny-talk-shortcode.php:44
 msgid ""
-"Tiny Talk: No agent configured. Please add an agent in Settings → Tiny Talk."
+"Tiny Talk: No agent configured. Please add an agent in the Tiny Talk menu."
 msgstr ""
 
 #: includes/class-tiny-talk-admin.php:158

@@ -2,9 +2,9 @@
 Contributors: tinytalk
 Tags: chatbot, ai, agents, live chat, customer support
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,16 @@ When a visitor interacts with the chat widget, their messages and the current pa
 
 == Changelog ==
 
+= 1.0.3 =
+* Tested with WordPress 7.2
+* Updated the messenger to the latest version
+* Fixed URL rules with a single `*` (e.g., `/shop/*`), which never matched
+* Fixed the blog home, archive and search pages using the agent settings of the last post in the list
+* The "Post Type is Product" rule now also applies to the main WooCommerce shop page
+* Fixed unsaved agents and rules being cleared when adding another row
+* Fixed agent names being cut off at a quotation mark
+* Fixed the wrong rule being deleted after reordering rules without saving
+
 = 1.0.2 =
 * Added sanitize callback for options registration
 
@@ -142,6 +152,9 @@ When a visitor interacts with the chat widget, their messages and the current pa
 * WooCommerce compatibility
 
 == Upgrade Notice ==
+
+= 1.0.3 =
+Fixes URL rules like /shop/* and wrong agents on blog and archive pages. If you use a Product rule, it now also applies to your main shop page.
 
 = 1.0.2 =
 Improved security with input sanitization.

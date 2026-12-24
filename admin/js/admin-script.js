@@ -29,13 +29,7 @@
     function initSortableRules() {
         $('#tiny-talk-rules-list').sortable({
             handle: '.column-order',
-            placeholder: 'sortable-placeholder',
-            update: function() {
-                // Update data-index after reorder
-                $('#tiny-talk-rules-list tr').each(function(i) {
-                    $(this).attr('data-index', i);
-                });
-            }
+            placeholder: 'sortable-placeholder'
         });
     }
 
@@ -57,6 +51,41 @@
     }
 
     /**
+     * Copy the agent rows into local state, so unsaved edits survive a re-render
+     */
+    function syncAgentsFromRows() {
+        agents = [];
+        $('#tiny-talk-agents-list tr:not(.tiny-talk-empty-row)').each(function() {
+            const $row = $(this);
+            const agent = {
+                name: $row.find('.agent-name').val().trim(),
+                id: $row.find('.agent-id').val().trim()
+            };
+            agents.push(agent);
+
+            // Read the ID from the row, the radio value is stale if the ID was edited
+            if ($row.find('.agent-default-radio').is(':checked')) {
+                defaultAgent = agent.id;
+            }
+        });
+    }
+
+    /**
+     * Copy the rule rows into local state, in the order they are displayed
+     */
+    function syncRulesFromRows() {
+        rules = [];
+        $('#tiny-talk-rules-list tr:not(.tiny-talk-empty-row)').each(function() {
+            const $row = $(this);
+            rules.push({
+                condition_type: $row.find('.rule-condition-type').val(),
+                condition_value: $row.find('.condition-value').val() || '',
+                agent_id: $row.find('.rule-agent-select').val() || ''
+            });
+        });
+    }
+
+    /**
      * Render agents table
      */
     function renderAgents() {
@@ -72,10 +101,10 @@
             return;
         }
 
-        agents.forEach(function(agent, index) {
-            const isDefault = agent.id === defaultAgent;
+        agents.forEach(function(agent) {
+            const isDefault = agent.id !== '' && agent.id === defaultAgent;
             const row = `
-                <tr data-index="${index}">
+                <tr>
                     <td class="column-name">
                         <input type="text" class="agent-name" value="${escapeHtml(agent.name)}"
                                placeholder="${escapeHtml(i18n.agentNamePlaceholder)}" />
@@ -113,9 +142,9 @@
             return;
         }
 
-        rules.forEach(function(rule, index) {
+        rules.forEach(function(rule) {
             const row = `
-                <tr data-index="${index}">
+                <tr>
                     <td class="column-order" title="${escapeHtml(i18n.dragToReorder)}"><span class="dashicons dashicons-menu"></span></td>
                     <td class="column-condition">
                         <div class="rule-condition-builder">
@@ -272,6 +301,7 @@
      * Add a new agent
      */
     function addAgent() {
+        syncAgentsFromRows();
         agents.push({
             id: '',
             name: ''
@@ -290,12 +320,14 @@
             return;
         }
 
-        const $row = $(e.target).closest('tr');
-        const index = $row.data('index');
+        syncAgentsFromRows();
+        syncRulesFromRows();
+
+        const index = $(e.target).closest('tr').index();
 
         // Check if this agent is used in rules
         const agentId = agents[index].id;
-        const usedInRules = rules.some(r => r.agent_id === agentId);
+        const usedInRules = agentId !== '' && rules.some(r => r.agent_id === agentId);
 
         if (usedInRules) {
             alert(i18n.agentUsedInRules);
@@ -380,6 +412,8 @@
                     agents = response.data.agents || [];
                     defaultAgent = response.data.defaultAgent || '';
                     renderAgents();
+                    // Agent names may have changed, refresh the rules without losing unsaved edits
+                    syncRulesFromRows();
                     renderRules();
                     showNotice(i18n.saved, 'success');
                 } else {
@@ -404,6 +438,7 @@
             return;
         }
 
+        syncRulesFromRows();
         rules.push({
             condition_type: 'post_type',
             condition_value: '',
@@ -420,10 +455,8 @@
             return;
         }
 
-        const $row = $(e.target).closest('tr');
-        const index = $row.data('index');
-
-        rules.splice(index, 1);
+        syncRulesFromRows();
+        rules.splice($(e.target).closest('tr').index(), 1);
         renderRules();
     }
 
@@ -434,11 +467,6 @@
         const $select = $(e.target);
         const $row = $select.closest('tr');
         const newType = $select.val();
-        const index = $row.data('index');
-
-        // Update the rule
-        rules[index].condition_type = newType;
-        rules[index].condition_value = '';
 
         // Re-render just this row's condition value
         const $builder = $row.find('.rule-condition-builder');
@@ -517,13 +545,13 @@
     }
 
     /**
-     * Escape HTML
+     * Escape HTML, including quotes so the result is safe inside attributes
      */
     function escapeHtml(text) {
         if (!text) return '';
         const div = document.createElement('div');
         div.textContent = text;
-        return div.innerHTML;
+        return div.innerHTML.replace(/"/g, '&quot;').replace(/'/g, '&#039;');
     }
 
 })(jQuery);
